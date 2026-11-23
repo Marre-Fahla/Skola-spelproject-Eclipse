@@ -15,6 +15,10 @@ class Player:
             self.hp = 0
         print(f"Du tog {damage} i skada! Din HP: {self.hp}/{self.max_hp}")
 
+    def attack(self, target):
+        print(f"Du attackerar {target.name}!")
+        target.take_hit(self.dmg)
+
     def grab_weapon(self, extra):
         self.dmg += extra
         print(f"Din skada ökade med {extra} till {self.dmg}!")
@@ -30,29 +34,27 @@ class Player:
         print(f"Du känner dig hälsosammare! Din HP: {self.hp}/{self.max_hp}")
 
 
-#Klasser för fiender och dess subtyper
+#Klasser för fiender
 class Enemy:
 
     def __init__(self, name, hp, dmg):
         self.name = name
+        self.max_hp = hp
         self.hp = hp
         self.dmg = dmg
 
     def is_alive(self):
         return self.hp > 0
 
-class Placeholder_Enemy1:
-    def __init__(Enemy):
-        super.__init__(name="Placeholder_Enemy1, hp=5, dmg=1")
+    def take_hit(self, damage):
+        self.hp -= damage
+        if self.hp < 0:
+            self.hp = 0
+        print(f"{self.name} tog {damage} i skada! {self.name}s HP: {self.hp}/{self.max_hp}")
 
-class Placeholder_Enemy2:
-    def __init__(Enemy):
-        super.__init__(name="Placeholder_Enemy2, hp=10, dmg=3")
-
-class Placeholder_Enemy3:
-    def __init__(Enemy):
-        super.__init__(name="Placeholder_Enemy3, hp=20, dmg=5")
-
+    def attack(self, target):
+            print(f"{self.name} attackerar dig!")
+            target.take_hit(self.dmg)
 
 #Klasser för föremål
 class Item:
@@ -61,10 +63,4 @@ class Item:
         self.description = description
         self.value = value
 
-class Placeholder_Item1:
-    def __init__(self, amt):
-        self.amt = amt
-        super().__init__(name="Placeholder_Item1",
-                          description="".format(str(self.amt)),
-                          value=self.amt)
           

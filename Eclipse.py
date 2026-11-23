@@ -1,4 +1,4 @@
-from klasser import Player
+from klasser import Player, Enemy
 import title
 
 
@@ -14,3 +14,12 @@ me_player.eat_food(30)
 
 
 print("Är jag fortfarande vid liv?", me_player.is_alive())
+
+
+
+me_player = Player("Kazuma", 100, 5)
+that_enemy = Enemy("Yokai", 200, 10)
+
+me_player.attack(that_enemy)
+that_enemy.attack(me_player)
+
