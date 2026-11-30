@@ -1,4 +1,4 @@
-#Klassen för spelaren
+#Klassen för spelaren.
 class Player:
     def __init__(self, name, hp, dmg):
         self.name = name
@@ -6,32 +6,35 @@ class Player:
         self.hp = hp
         self.dmg = dmg
 
-    def is_alive(self):
+    def is_alive(self): #Funktion som avgör om du lever.
         return self.hp > 0
 
-    def take_hit(self, damage):
+    def take_hit(self, damage): #Funktion som gör att spelaren kan ta skada.
         self.hp -= damage
         if self.hp < 0:
             self.hp = 0
         print(f"Du tog {damage} i skada! Din HP: {self.hp}/{self.max_hp}")
 
-    def attack(self, target):
+    def attack(self, target): #Funktion som låter dig skada andra.
         print(f"Du attackerar {target.name}!")
         target.take_hit(self.dmg)
 
-    def grab_weapon(self, extra):
+    def grab_weapon(self, extra): #Funktion som gör att du kan ta upp vapen med annan skada.
         self.dmg += extra
         print(f"Din skada ökade med {extra} till {self.dmg}!")
 
-    def grab_armour(self, extra):
+    def grab_armour(self, extra): #Funktion som ändrar maxlivet när man tar upp rustning.
         self.max_hp += extra
         print(f"Din maxhälsa ökade med {extra} till {self.max_hp}!")
 
-    def eat_food (self, amt):
+    def eat_food(self, amt): #Funktion som läker hälsa om man äter.
         self.hp += amt
         if self.hp > self.max_hp:
             self.hp = self.max_hp
         print(f"Du känner dig hälsosammare! Din HP: {self.hp}/{self.max_hp}")
+
+    def show_status(self):
+        print(f"Current HP: {self.hp}\nMax HP: {self.max_hp}\nDamage: {self.dmg}")
 
 
 #Klasser för fiender

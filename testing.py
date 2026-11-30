@@ -5,11 +5,11 @@ import title
 # OBS! Följande kod är en testrun av player klassen!
 me_player = Player("Natsuki", 100, 5)
 
-me_player.take_hit(50)
+me_player.take_hit(50.5)
 me_player.grab_weapon(5)
 me_player.eat_food(100)
 me_player.grab_armour(100)
-me_player.take_hit(50)
+me_player.take_hit(200)
 me_player.eat_food(30)
 
 
@@ -22,4 +22,12 @@ that_enemy = Enemy("Yokai", 200, 10)
 
 me_player.attack(that_enemy)
 that_enemy.attack(me_player)
+
+
+
+
+
+
+
+
 
