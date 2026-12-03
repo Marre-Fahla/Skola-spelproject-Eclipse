@@ -66,4 +66,18 @@ class Item:
         self.description = description
         self.value = value
 
+class Armour(Item):
+    def __init__(self, name, description, value, defe):
+        super().__init__(name, description, value)
+        self.defe = defe
+
+class Weapon(Item):
+    def __init__(self, name, description, value, dmg):
+        super().__init__(name, description, value)
+        self.dmg = dmg
+
+class Food(Item):
+    def __init__(self, name, description, value, heal):
+        super().__init__(name, description, value)
+        self.heal = heal
           
