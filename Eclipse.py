@@ -7,17 +7,23 @@ fiend2 = klasser.Enemy("Ghoul", 50, 10)
 fiend3 = klasser.Enemy("Hound", 30, 5)
 
 #Föremål
-armour1 = klasser.Armour("placeholder","placeholder", 20)
-armour2 = klasser.Armour("placeholder","placeholder", 30)
-armour3 = klasser.Armour("placeholder","placeholder", 50)
+armour1 = klasser.Armour("Cat-Maid Outfit", "Why not?", 20)
+armour2 = klasser.Armour("Vinindus indiska aura", "Funkar typ som Gojos infinity(larp)", 30)
+armour3 = klasser.Armour("Ringed Knight Armor", "Mega tuff DS3 armor", 50)
+armourX = klasser.Armour("Berserker Armor", "Dina brutala tankar kan nu bli verkliga", 200)
 
 weapon1 = klasser.Weapon("Dolk", "Den är ganska average i längd", 15)
 weapon2 = klasser.Weapon("Lie", "Vem e du? de e jag som e döden", 20)
-weapon3 = klasser.Weapon("Claymore", "Junpei let them crit Iori. Is that a P3R refrence", 30)
+weapon3 = klasser.Weapon("Claymore", "Junpei let them crit Iori. Is that a P3R refrence?", 30)
 
-food1 = klasser.Food("Monster flesh","placeholder", 5)
-food2 = klasser.Food("Old apple","placeholder", 10)
-food3 = klasser.Food("Potion","placeholder", 30)
+food1 = klasser.Food("Monster flesh","OG rotten flesh ty shi", 5)
+food2 = klasser.Food("Old apple","Mums fillibaba", 10)
+food3 = klasser.Food("Potion","Smakar som momo-mofa saft", 30)
+
+#Inventory
+inventory = hero.show_inventory()
+inventory.grab_weapon(weapon1)
+
 
 print(f"Du vandrar genom en mörk skog under att kraftigt regn tills du kommer fram till en slottsruin som lyses \nupp av en solförmörkelse.\n ")
 
@@ -45,22 +51,33 @@ while hero.is_alive():
         if svar == "Dörr" or svar == "dörr":
             while True:
                 door_choice = input("Välj en dörr (1/2/3): ")
-
-                if door_choice == "1":
-                    print("Du valde den första dörren.")
+                if door_choice in ["1", "2", "3"]:
+                    print(f"Du valde dörr {door_choice}.")
                     break
-                elif door_choice == "2":
-                    print("Du valde den andra dörren.")
-                    break
-                elif door_choice == "3":
-                    print("Du valde den tredje dörren.")
-                    break
+                   
                 else:
                     print("Ogiltigt val.")
-            break
+
+            import random
+            door_outcome = random.randint(1, 3)
+            if door_outcome == 1:
+                print(f"Du öppnar dörren och rummet är tomt.\nDu går vidare till nästa rum. ")
+
+            elif door_outcome == 2:
+                redskap = [armour1, armour2, armour3, armourX, weapon1, weapon2, weapon3, food1, food2, food3]
+                vald_redskap = random.choice(redskap)
+                print(f"Du öppnar dörren och hittar en skattkista med {vald_redskap.name}!")
+                hero.inv.append(vald_redskap)
+            
+            elif door_outcome == 3:
+                fiende = [fiend1, fiend2, fiend3]
+                vald_fiende = random.choice(fiende)
+                print(f"Du öppnar dörren och möter en fiende! Det är {vald_fiende.name}")
+        
+            
 
         elif svar == "Redskap" or svar == "redskap": #OBS! ITEMs måste fixas först
-            print("")
+            hero.show_inventory()
         elif svar == "Status" or svar == "status": 
             hero.show_status()
         else:

@@ -5,6 +5,8 @@ class Player:
         self.max_hp = hp
         self.hp = hp
         self.dmg = dmg
+        self.inv = []
+        self.fill = 0
 
     def is_alive(self): #Funktion som avgör om du lever.
         return self.hp > 0
@@ -19,19 +21,25 @@ class Player:
         print(f"Du attackerar {target.name}!")
         target.take_hit(self.dmg)
 
-    def grab_weapon(self, extra): #Funktion som gör att du kan ta upp vapen med annan skada.
-        self.dmg += extra
+    def grab_weapon(self, item): #Funktion som gör att du kan ta upp vapen med annan skada.
+        self.inv.append(item)
+        self.fill += 1
         print(f"Din skada ökade med {extra} till {self.dmg}!")
 
-    def grab_armour(self, extra): #Funktion som ändrar maxlivet när man tar upp rustning.
-        self.max_hp += extra
-        print(f"Din maxhälsa ökade med {extra} till {self.max_hp}!")
+    def grab_armour(self, item): #Funktion som ändrar maxlivet när man tar upp rustning.
+        self.inv.append(item)
+        self.fill += 1
+        print(f"Din maxhälsa ökade med {1} till {self.max_hp}!")
 
     def eat_food(self, amt): #Funktion som läker hälsa om man äter.
         self.hp += amt
         if self.hp > self.max_hp:
             self.hp = self.max_hp
         print(f"Du känner dig hälsosammare! Din HP: {self.hp}/{self.max_hp}")
+
+    def show_inventory(self):
+        for item in self.inv:
+            print(item)
 
     def show_status(self):
         print(f"Current HP: {self.hp}\nMax HP: {self.max_hp}\nDamage: {self.dmg}")
@@ -66,18 +74,18 @@ class Item:
         self.description = description
         self.value = value
 
+    def __str__(self):
+        return ""
+
 class Armour(Item):
-    def __init__(self, name, description, value, defe):
+    def __init__(self, name, description, value):
         super().__init__(name, description, value)
-        self.defe = defe
 
 class Weapon(Item):
-    def __init__(self, name, description, value, dmg):
+    def __init__(self, name, description, value):
         super().__init__(name, description, value)
-        self.dmg = dmg
 
 class Food(Item):
-    def __init__(self, name, description, value, heal):
+    def __init__(self, name, description, value):
         super().__init__(name, description, value)
-        self.heal = heal
           
