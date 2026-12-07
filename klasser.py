@@ -24,7 +24,7 @@ class Player:
     def grab_weapon(self, item): #Funktion som gör att du kan ta upp vapen med annan skada.
         self.inv.append(item)
         self.fill += 1
-        print(f"Din skada ökade med {extra} till {self.dmg}!")
+        print(f"Din skada ökade med {1} till {self.dmg}!")
 
     def grab_armour(self, item): #Funktion som ändrar maxlivet när man tar upp rustning.
         self.inv.append(item)
