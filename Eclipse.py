@@ -22,7 +22,8 @@ food3 = klasser.Food("Potion","Smakar som momo-mofa saft", 30)
 
 #Inventory
 inventory = hero.show_inventory()
-inventory.grab_weapon(weapon1)
+hero.grab_weapon(weapon1)
+hero.grab_armour(armour2)
 
 
 print(f"Du vandrar genom en mörk skog under att kraftigt regn tills du kommer fram till en slottsruin som lyses \nupp av en solförmörkelse.\n ")
@@ -67,7 +68,7 @@ while hero.is_alive():
                 redskap = [armour1, armour2, armour3, armourX, weapon1, weapon2, weapon3, food1, food2, food3]
                 vald_redskap = random.choice(redskap)
                 print(f"Du öppnar dörren och hittar en skattkista med {vald_redskap.name}!")
-                hero.inv.append(vald_redskap)
+                hero.inventory.append(vald_redskap)
             
             elif door_outcome == 3:
                 fiende = [fiend1, fiend2, fiend3]

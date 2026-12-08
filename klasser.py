@@ -5,7 +5,7 @@ class Player:
         self.max_hp = hp
         self.hp = hp
         self.dmg = dmg
-        self.inv = []
+        self.inventory = []
         self.fill = 0
 
     def is_alive(self): #Funktion som avgör om du lever.
@@ -22,12 +22,12 @@ class Player:
         target.take_hit(self.dmg)
 
     def grab_weapon(self, item): #Funktion som gör att du kan ta upp vapen med annan skada.
-        self.inv.append(item)
+        self.inventory.append(item)
         self.fill += 1
         print(f"Din skada ökade med {1} till {self.dmg}!")
 
     def grab_armour(self, item): #Funktion som ändrar maxlivet när man tar upp rustning.
-        self.inv.append(item)
+        self.inventory.append(item)
         self.fill += 1
         print(f"Din maxhälsa ökade med {1} till {self.max_hp}!")
 
@@ -38,8 +38,10 @@ class Player:
         print(f"Du känner dig hälsosammare! Din HP: {self.hp}/{self.max_hp}")
 
     def show_inventory(self):
-        for item in self.inv:
-            print(item)
+        if len(self.inventory) != 0:
+            for item in self.inventory:
+                print(f"{item.name}, {item.description}, {item.value} \n")
+        return
 
     def show_status(self):
         print(f"Current HP: {self.hp}\nMax HP: {self.max_hp}\nDamage: {self.dmg}")
