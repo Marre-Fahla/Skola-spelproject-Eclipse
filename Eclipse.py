@@ -46,10 +46,10 @@ print(title.TITLE)
 while hero.is_alive():
     while True:
         # välj på 1. gå in i rum, 2. se egenskaper, 3. se inventory
-        svar = input("Vad vill du göra? (Dörr/Redskap/Status) ")
+        svar = input("Vad vill du göra? ([1]Dörr/[2]Redskap/[3]Status) ")
 
         # Under följande delval för dörr måste det hända något baserat på vilken dörr man väljer.
-        if svar == "Dörr" or svar == "dörr":
+        if svar == "Dörr" or svar == "dörr" or svar =="1":
             while True:
                 door_choice = input("Välj en dörr (1/2/3): ")
                 if door_choice in ["1", "2", "3"]:
@@ -77,9 +77,9 @@ while hero.is_alive():
         
             
 
-        elif svar == "Redskap" or svar == "redskap": #OBS! ITEMs måste fixas först
+        elif svar == "Redskap" or svar == "redskap" or svar == "2":
             hero.show_inventory()
-        elif svar == "Status" or svar == "status": 
+        elif svar == "Status" or svar == "status" or svar == "3": 
             hero.show_status()
         else:
             print("Ogiltigt svar, försök igen.")

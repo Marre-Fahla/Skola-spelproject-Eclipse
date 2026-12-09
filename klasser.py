@@ -40,7 +40,7 @@ class Player:
     def show_inventory(self):
         if len(self.inventory) != 0:
             for item in self.inventory:
-                print(f"{item.name}, {item.description}, {item.value} \n")
+                print(f"\n{item.name}: {item.description}; {item.value} skada eller försvar\n")
         return
 
     def show_status(self):
