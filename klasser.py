@@ -5,7 +5,7 @@ class Player:
         self.max_hp = hp
         self.hp = hp
         self.dmg = dmg
-        self.inventory = []
+        self.inv = []
         self.fill = 0
 
     def is_alive(self): #Funktion som avgör om du lever.
@@ -21,15 +21,29 @@ class Player:
         print(f"Du attackerar {target.name}!")
         target.take_hit(self.dmg)
 
-    def grab_weapon(self, item): #Funktion som gör att du kan ta upp vapen med annan skada.
-        self.inventory.append(item)
+    def grab_item(self, item):
+        self.inv.append(item)
         self.fill += 1
-        print(f"Din skada ökade med {1} till {self.dmg}!")
+        if isinstance(item, Weapon):
+            self.dmg += item.value
+            print(f"Din skada ökade med {item.value} till {self.dmg}!")
+        elif isinstance(item, Armour):
+            self.max_hp += item.value
+            print(f"Din maxhälsa ökade med {item.value} till {self.max_hp}!")
+        elif isinstance(item, Food):
+            print(f"Du plockade upp {item.name} som kan hela dig {item.value} HP!")
 
-    def grab_armour(self, item): #Funktion som ändrar maxlivet när man tar upp rustning.
-        self.inventory.append(item)
-        self.fill += 1
-        print(f"Din maxhälsa ökade med {1} till {self.max_hp}!")
+
+
+    # def grab_weapon(self, item): #Funktion som gör att du kan ta upp vapen med annan skada.
+    #     self.inventory.append(item)
+    #     self.fill += 1
+    #     print(f"Din skada ökade med {item.value} till {self.dmg}!")
+
+    # def grab_armour(self, item): #Funktion som ändrar maxlivet när man tar upp rustning.
+    #     self.inventory.append(item)
+    #     self.fill += 1
+    #     print(f"Din maxhälsa ökade med {item.value} till {self.max_hp}!")
 
     def eat_food(self, amt): #Funktion som läker hälsa om man äter.
         self.hp += amt
@@ -38,8 +52,8 @@ class Player:
         print(f"Du känner dig hälsosammare! Din HP: {self.hp}/{self.max_hp}")
 
     def show_inventory(self):
-        if len(self.inventory) != 0:
-            for item in self.inventory:
+        if len(self.inv) != 0:
+            for item in self.inv:
                 print(f"\n{item.name}: {item.description}; {item.value} skada eller försvar\n")
         return
 

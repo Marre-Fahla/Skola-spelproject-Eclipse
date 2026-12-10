@@ -1,8 +1,8 @@
 import title, klasser, random
 
 #Karaktärer
-hero = klasser.Player("Struggler", 100, 8)
-fiend1 = klasser.Enemy("Yokai", 100, 15)
+hero = klasser.Player("Struggler", 100, 0)
+fiend1 = klasser.Enemy("Yokai", 80, 15)
 fiend2 = klasser.Enemy("Ghoul", 50, 10)
 fiend3 = klasser.Enemy("Hound", 30, 5)
 
@@ -21,9 +21,9 @@ food2 = klasser.Food("Old apple","Mums fillibaba", 10)
 food3 = klasser.Food("Potion","Smakar som momo-mofa saft", 30)
 
 #Inventory
-inventory = hero.show_inventory()
-hero.grab_weapon(weapon1)
-hero.grab_armour(armour2)
+inv = hero.show_inventory()
+hero.grab_item(weapon1)
+hero.grab_item(armour1)
 
 
 print(f"Du vandrar genom en mörk skog under att kraftigt regn tills du kommer fram till en slottsruin som lyses \nupp av en solförmörkelse.\n ")
@@ -44,7 +44,6 @@ print(title.TITLE)
 
 
 while hero.is_alive():
-    while True:
         # välj på 1. gå in i rum, 2. se egenskaper, 3. se inventory
         svar = input("Vad vill du göra? ([1]Dörr/[2]Redskap/[3]Status) ")
 
@@ -68,12 +67,56 @@ while hero.is_alive():
                 redskap = [armour1, armour2, armour3, armourX, weapon1, weapon2, weapon3, food1, food2, food3]
                 vald_redskap = random.choice(redskap)
                 print(f"Du öppnar dörren och hittar en skattkista med {vald_redskap.name}!")
-                hero.inventory.append(vald_redskap)
+                hero.inv.append(vald_redskap)
             
             elif door_outcome == 3:
                 fiende = [fiend1, fiend2, fiend3]
                 vald_fiende = random.choice(fiende)
                 print(f"Du öppnar dörren och möter en fiende! Det är {vald_fiende.name}")
+                while hero.is_alive() and vald_fiende.is_alive():
+                    val = input("S. Slå / 2. Använd redskap").upper()
+                    if val == "S":
+                        hero.attack(vald_fiende)
+                    elif val == "2":
+                        redskap_val = input("Vad vill du använda? ([V]. vapen / [R]. rustning / [M]. mat) ").upper()
+
+                        if redskap_val == "V":
+                            hittade_vapen = []
+                            for redskap in hero.inv:                      
+                                if isinstance(redskap, Weapon):
+                                    hittade_vapen.append(redskap)
+                            
+                            if len(hittade_vapen) == 0: 
+                                print("Du har inga vapen.")
+                            else:
+                                for i, vapen in enumerate(hittade_vapen):
+                                    print(f"{i+1}. {vapen.name}")   
+                        
+                        elif redskap_val == "R":
+                            hittade_rustning = []
+                            for redskap in hero.inv:
+                                if isinstance(redskap, Armour):
+                                    hittade_rustning.append(redskap)
+
+                        elif redskap_val == "M":
+                            hittade_mat = []
+                            for redskap in hero.inv:
+                                if isinstance(redskap, Food):
+                                    hittade_mat.append(redskap)
+
+                        
+                            
+                
+
+                        pass
+                    
+                    if vald_fiende.is_alive():
+                        vald_fiende.attack(hero)
+
+                if hero.is_alive():
+                    print("DU BESEGRADE MONSTRET!")
+                else:
+                    print("du föll i strid...")
         
             
 
