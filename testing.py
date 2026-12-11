@@ -2,7 +2,7 @@ from klasser import Player, Enemy
 import title
 
 
-# OBS! Följande kod är en testrun av player klassen!
+# OBS! Följande kod är en testrun av player klassen! Edit: Ingen aning om det fortfarnade fungerar efter all uppdatering
 me_player = Player("Natsuki", 100, 5)
 
 me_player.take_hit(50.5)
