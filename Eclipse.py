@@ -1,4 +1,4 @@
-import title, klasser, random
+import title, klasser, random, slut
 
 #Karaktärer
 hero = klasser.Player("Struggler", 100, 5,)
@@ -26,9 +26,9 @@ inv = hero.show_inventory()
 print(f"Du vandrar genom en mörk skog under att kraftigt regn tills du kommer fram till en slottsruin som lyses \nupp av en solförmörkelse.\n ")
 
 while True:
-    svar = input("Vill du fortsätta och gå in i ruinen? (Y/N) ").upper()
+    svar = input("Vill du fortsätta och gå in i ruinen? (Y/N) ")
     
-    if svar == "Y":
+    if svar == "Y" or svar == "y":
         print("\nDu gick in i slottsruinen \nVälkommen till...")
         break  
     elif svar == "N" or svar == "n":
@@ -42,10 +42,10 @@ print(title.TITLE)
 fiende = [fiend1, fiend2, fiend3]
 while hero.is_alive() and len(fiende) > 0:
         # välj på 1. gå in i rum, 2. se egenskaper, 3. se inventory
-        svar = input("Vad vill du göra? ([1]Dörr / [2]Redskap / [3]Status) ").lower()
+        svar = input("Vad vill du göra? ([1]Dörr / [2]Redskap / [3]Status) ")
 
         # Under följande delval för dörr måste det hända något baserat på vilken dörr man väljer.
-        if svar == "dörr" or svar =="1":
+        if svar == "Dörr" or svar == "dörr" or svar =="1":
             while True:
                 door_choice = input("Välj en dörr ( 1 / 2 / 3 ): ")
                 if door_choice in ["1", "2", "3"]:
@@ -107,16 +107,22 @@ while hero.is_alive() and len(fiende) > 0:
                     fiende.remove(vald_fiende)
                 else:
                     print("du föll i strid...")
+                    print()
 
 
-        elif svar == "redskap" or svar == "2":
+        elif svar == "Redskap" or svar == "redskap" or svar == "2":
             hero.show_inventory()
-        elif svar == "status" or svar == "3":
+
+        elif svar == "Status" or svar == "status" or svar == "3": 
             hero.show_status()
+            
         else:
             print("Ogiltigt svar, försök igen.")
 
-live():
-..
-            .    print(f"GRATTISSS DU BESEGRADE SISTA FIENDEN!!!🎉🥳\n Du lämnar slottsruinerna")....
-    print()
+if hero.is_alive:
+    print(f"GRATTISSS DU BESEGRADE SISTA FIENDE!!!🎉🥳\n Du lämnar slottsruinerna....")
+    print(slut.SLUT)
+
+
+   
+    
